@@ -1,0 +1,16 @@
+import cv2
+import re
+
+# Abra a imagem do QR code (ajuste o caminho para sua imagem)
+img = cv2.imread(r"C:\Users\andremoraes\Downloads\qr_code.png")
+detector = cv2.QRCodeDetector()
+data, bbox, _ = detector.detectAndDecode(img)
+if data:
+    print("Conteúdo do QR:", data)
+    match = re.search(r'secret=([A-Z2-7]+)', data)
+    if match:
+        print("Seu segredo base32:", match.group(1))
+    else:
+        print("Segredo não encontrado na URL.")
+else:
+    print("QR code não detectado.")
